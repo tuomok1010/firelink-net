@@ -1,0 +1,50 @@
+# General
+[project]
+name = "Simple Async TCP Echo Server"
+
+[output]
+type = "executable"
+
+[source]
+source_dirs = ["."]
+include_dirs = ["../../include"]
+
+# Windows toolchain
+[target.windows.compiler]
+executable = "clang-cl"
+
+flags = [
+    "/std:c++latest",
+    "/Wall",
+    "/clang:-Wno-language-extension-token",
+    "-Wno-c++98-compat"
+]
+
+[target.windows.archiver]
+executable = "llvm-ar.exe"
+
+# Debug profile
+[profiles.debug.output]
+output_name = "simple_async_tcp_echo_server"
+build_dir = "build/simple_async_tcp_echo_server/debug"
+obj_dir = "build/simple_async_tcp_echo_server/debug/intermediate"
+
+[profiles.debug.compiler]
+flags = [
+    "/Zi",
+    "/Od",
+    "/MDd"
+]
+
+[profiles.debug.linker]
+flags = [
+    "/DEBUG:FULL"
+]
+
+libs = [
+    "firelink"
+]
+
+lib_dirs = [
+    "../../build/firelink/debug"
+]

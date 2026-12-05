@@ -1,0 +1,7 @@
+[
+    {
+        "directory": "C:\\Users\\tkann\\Projects\\firelink-net\\examples\\simple_async_tcp_echo_server",
+        "command": "clang-cl /std:c++latest /Wall /clang:-Wno-language-extension-token -Wno-c++98-compat /Zi /Od /MDd -I C:\\Users\\tkann\\Projects\\firelink-net\\examples\\simple_async_tcp_echo_server\\..\\..\\include -c C:\\Users\\tkann\\Projects\\firelink-net\\examples\\simple_async_tcp_echo_server\\main.cpp -o C:\\Users\\tkann\\Projects\\firelink-net\\examples\\simple_async_tcp_echo_server\\build\\simple_async_tcp_echo_server\\debug\\intermediate\\main.o",
+        "file": "C:\\Users\\tkann\\Projects\\firelink-net\\examples\\simple_async_tcp_echo_server\\main.cpp"
+    }
+]
