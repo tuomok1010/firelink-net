@@ -8,20 +8,13 @@ type = "shared"
 [source]
 source_dirs = ["src"]
 include_dirs = ["include"]
+##########
 
-# Windows toolchain
+# Windows toolchain: General
 [target.windows.compiler]
 executable = "clang-cl"
-
 defines = [
     "BUILD_FIRELINK"
-]
-
-flags = [
-    "/std:c++latest",
-    "/Wall",
-    "/clang:-Wno-language-extension-token",
-    "-Wno-c++98-compat"
 ]
 
 [target.windows.archiver]
@@ -35,34 +28,95 @@ libs = [
 flags = [
     "/DLL"
 ]
+##########
 
-# Debug profile
-[profiles.debug.output]
+# Windows toolchain: debug profile
+[target.windows.profile.debug.output]
 output_name = "firelink"
-build_dir = "build/firelink/debug"
-obj_dir = "build/firelink/debug/intermediate"
+build_dir = "build/firelink/windows/debug"
+obj_dir = "build/firelink/windows/debug/intermediate"
 
-[profiles.debug.compiler]
+[target.windows.profile.debug.compiler]
 flags = [
+    "/std:c++latest",
+    "/Wall",
+    "/clang:-Wno-language-extension-token",
+    "-Wno-c++98-compat",
     "/Zi",
     "/Od",
     "/MDd"
 ]
 
-[profiles.debug.linker]
+[target.windows.profile.debug.linker]
 flags = [
     "/DEBUG:FULL"
 ]
+##########
 
-# Release profile
-[profiles.release.output]
+# Windows toolchain: release profile
+[target.windows.profile.release.output]
 output_name = "firelink"
-build_dir = "build/firelink/release"
-obj_dir = "build/firelink/release/intermediate"
+build_dir = "build/firelink/windows/release"
+obj_dir = "build/firelink/windows/release/intermediate"
 
-[profiles.release.compiler]
+[target.windows.profile.release.compiler]
 flags = [
+    "/std:c++latest",
+    "/Wall",
     "/O2",
     "/MD",
     "/DNDEBUG"
 ]
+##########
+
+# Linux toolchain: General
+[target.linux.compiler]
+executable = "clang++"
+defines = [
+    "BUILD_FIRELINK"
+]
+
+[target.linux.archiver]
+executable = "ar"
+
+[target.linux.linker]
+libs = []
+
+flags = [
+    "-shared"
+]
+##########
+
+# Linux toolchain: debug profile
+[target.linux.profile.debug.output]
+output_name = "firelink"
+build_dir = "build/firelink/linux/debug"
+obj_dir = "build/firelink/linux/debug/intermediate"
+
+[target.linux.profile.debug.compiler]
+flags = [
+    "-std=c++23",
+    "-Wall",
+    "-Wextra",
+    "-fPIC",
+    "-g",
+    "-O0"
+]
+##########
+
+# Linux toolchain: release profile
+[target.linux.profile.release.output]
+output_name = "firelink"
+build_dir = "build/firelink/linux/release"
+obj_dir = "build/firelink/linux/release/intermediate"
+
+[target.linux.profile.release.compiler]
+flags = [
+    "-std=c++23",
+    "-Wall",
+    "-Wextra",
+    "-fPIC",
+    "-O3",
+    "-DNDEBUG"
+]
+##########
