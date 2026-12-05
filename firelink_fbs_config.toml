@@ -1,0 +1,68 @@
+# General
+[project]
+name = "Firelink"
+
+[output]
+type = "shared"
+
+[source]
+source_dirs = ["src"]
+include_dirs = ["include"]
+
+# Windows toolchain
+[target.windows.compiler]
+executable = "clang-cl"
+
+defines = [
+    "BUILD_FIRELINK"
+]
+
+flags = [
+    "/std:c++latest",
+    "/Wall",
+    "/clang:-Wno-language-extension-token",
+    "-Wno-c++98-compat"
+]
+
+[target.windows.archiver]
+executable = "llvm-ar.exe"
+
+[target.windows.linker]
+libs = [
+    "Ws2_32"
+]
+
+flags = [
+    "/DLL"
+]
+
+# Debug profile
+[profiles.debug.output]
+output_name = "firelink"
+build_dir = "build/firelink/debug"
+obj_dir = "build/firelink/debug/intermediate"
+
+[profiles.debug.compiler]
+flags = [
+    "/Zi",
+    "/Od",
+    "/MDd"
+]
+
+[profiles.debug.linker]
+flags = [
+    "/DEBUG:FULL"
+]
+
+# Release profile
+[profiles.release.output]
+output_name = "firelink"
+build_dir = "build/firelink/release"
+obj_dir = "build/firelink/release/intermediate"
+
+[profiles.release.compiler]
+flags = [
+    "/O2",
+    "/MD",
+    "/DNDEBUG"
+]

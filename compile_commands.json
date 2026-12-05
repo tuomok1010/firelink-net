@@ -1,27 +1,27 @@
 [
     {
         "directory": "C:\\Users\\tkann\\Projects\\firelink-net",
-        "command": "clang-cl /Zi /Od /Wall /MDd /std:c++latest -Wno-c++98-compat /clang:-Wno-language-extension-token /DBUILD_FIRELINK -I C:\\Users\\tkann\\Projects\\firelink-net\\include -c C:\\Users\\tkann\\Projects\\firelink-net\\src\\endpoint.cpp -o C:\\Users\\tkann\\Projects\\firelink-net\\build\\firelink\\debug\\intermediate\\src\\endpoint.o",
+        "command": "clang-cl /std:c++latest /Wall /clang:-Wno-language-extension-token -Wno-c++98-compat /Zi /Od /MDd -DBUILD_FIRELINK -I C:\\Users\\tkann\\Projects\\firelink-net\\include -c C:\\Users\\tkann\\Projects\\firelink-net\\src\\endpoint.cpp -o C:\\Users\\tkann\\Projects\\firelink-net\\build\\firelink\\debug\\intermediate\\src\\endpoint.o",
         "file": "C:\\Users\\tkann\\Projects\\firelink-net\\src\\endpoint.cpp"
     },
     {
         "directory": "C:\\Users\\tkann\\Projects\\firelink-net",
-        "command": "clang-cl /Zi /Od /Wall /MDd /std:c++latest -Wno-c++98-compat /clang:-Wno-language-extension-token /DBUILD_FIRELINK -I C:\\Users\\tkann\\Projects\\firelink-net\\include -c C:\\Users\\tkann\\Projects\\firelink-net\\src\\io_core.cpp -o C:\\Users\\tkann\\Projects\\firelink-net\\build\\firelink\\debug\\intermediate\\src\\io_core.o",
+        "command": "clang-cl /std:c++latest /Wall /clang:-Wno-language-extension-token -Wno-c++98-compat /Zi /Od /MDd -DBUILD_FIRELINK -I C:\\Users\\tkann\\Projects\\firelink-net\\include -c C:\\Users\\tkann\\Projects\\firelink-net\\src\\io_core.cpp -o C:\\Users\\tkann\\Projects\\firelink-net\\build\\firelink\\debug\\intermediate\\src\\io_core.o",
         "file": "C:\\Users\\tkann\\Projects\\firelink-net\\src\\io_core.cpp"
     },
     {
         "directory": "C:\\Users\\tkann\\Projects\\firelink-net",
-        "command": "clang-cl /Zi /Od /Wall /MDd /std:c++latest -Wno-c++98-compat /clang:-Wno-language-extension-token /DBUILD_FIRELINK -I C:\\Users\\tkann\\Projects\\firelink-net\\include -c C:\\Users\\tkann\\Projects\\firelink-net\\src\\socket.cpp -o C:\\Users\\tkann\\Projects\\firelink-net\\build\\firelink\\debug\\intermediate\\src\\socket.o",
+        "command": "clang-cl /std:c++latest /Wall /clang:-Wno-language-extension-token -Wno-c++98-compat /Zi /Od /MDd -DBUILD_FIRELINK -I C:\\Users\\tkann\\Projects\\firelink-net\\include -c C:\\Users\\tkann\\Projects\\firelink-net\\src\\socket.cpp -o C:\\Users\\tkann\\Projects\\firelink-net\\build\\firelink\\debug\\intermediate\\src\\socket.o",
         "file": "C:\\Users\\tkann\\Projects\\firelink-net\\src\\socket.cpp"
     },
     {
         "directory": "C:\\Users\\tkann\\Projects\\firelink-net",
-        "command": "clang-cl /Zi /Od /Wall /MDd /std:c++latest -Wno-c++98-compat /clang:-Wno-language-extension-token /DBUILD_FIRELINK -I C:\\Users\\tkann\\Projects\\firelink-net\\include -c C:\\Users\\tkann\\Projects\\firelink-net\\src\\platform\\windows\\win_io_core.cpp -o C:\\Users\\tkann\\Projects\\firelink-net\\build\\firelink\\debug\\intermediate\\src\\platform\\windows\\win_io_core.o",
+        "command": "clang-cl /std:c++latest /Wall /clang:-Wno-language-extension-token -Wno-c++98-compat /Zi /Od /MDd -DBUILD_FIRELINK -I C:\\Users\\tkann\\Projects\\firelink-net\\include -c C:\\Users\\tkann\\Projects\\firelink-net\\src\\platform\\windows\\win_io_core.cpp -o C:\\Users\\tkann\\Projects\\firelink-net\\build\\firelink\\debug\\intermediate\\src\\platform\\windows\\win_io_core.o",
         "file": "C:\\Users\\tkann\\Projects\\firelink-net\\src\\platform\\windows\\win_io_core.cpp"
     },
     {
         "directory": "C:\\Users\\tkann\\Projects\\firelink-net",
-        "command": "clang-cl /Zi /Od /Wall /MDd /std:c++latest -Wno-c++98-compat /clang:-Wno-language-extension-token /DBUILD_FIRELINK -I C:\\Users\\tkann\\Projects\\firelink-net\\include -c C:\\Users\\tkann\\Projects\\firelink-net\\src\\platform\\windows\\win_socket.cpp -o C:\\Users\\tkann\\Projects\\firelink-net\\build\\firelink\\debug\\intermediate\\src\\platform\\windows\\win_socket.o",
+        "command": "clang-cl /std:c++latest /Wall /clang:-Wno-language-extension-token -Wno-c++98-compat /Zi /Od /MDd -DBUILD_FIRELINK -I C:\\Users\\tkann\\Projects\\firelink-net\\include -c C:\\Users\\tkann\\Projects\\firelink-net\\src\\platform\\windows\\win_socket.cpp -o C:\\Users\\tkann\\Projects\\firelink-net\\build\\firelink\\debug\\intermediate\\src\\platform\\windows\\win_socket.o",
         "file": "C:\\Users\\tkann\\Projects\\firelink-net\\src\\platform\\windows\\win_socket.cpp"
     }
 ]
