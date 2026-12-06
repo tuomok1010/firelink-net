@@ -8,43 +8,100 @@ type = "executable"
 [source]
 source_dirs = ["."]
 include_dirs = ["../../include"]
+##########
 
-# Windows toolchain
+# Windows toolchain: General
 [target.windows.compiler]
 executable = "clang-cl"
-
-flags = [
-    "/std:c++latest",
-    "/Wall",
-    "/clang:-Wno-language-extension-token",
-    "-Wno-c++98-compat"
-]
 
 [target.windows.archiver]
 executable = "llvm-ar.exe"
 
-# Debug profile
-[profiles.debug.output]
-output_name = "simple_async_tcp_echo_client"
-build_dir = "build/simple_async_tcp_echo_client/debug"
-obj_dir = "build/simple_async_tcp_echo_client/debug/intermediate"
+[target.windows.linker]
+libs = [
+    "firelink"
+]
 
-[profiles.debug.compiler]
+# Windows toolchain: debug profile
+[target.windows.profile.debug.output]
+output_name = "simple_async_tcp_echo_client"
+build_dir = "build/simple_async_tcp_echo_client/windows/debug"
+obj_dir = "build/simple_async_tcp_echo_client/windows/debug/intermediate"
+
+[target.windows.profile.debug.compiler]
 flags = [
+    "/std:c++latest",
+    "/Wall",
+    "/clang:-Wno-language-extension-token",
+    "-Wno-c++98-compat",
     "/Zi",
     "/Od",
     "/MDd"
 ]
 
-[profiles.debug.linker]
+[target.windows.profile.debug.linker]
 flags = [
     "/DEBUG:FULL"
 ]
+##########
 
+# Windows toolchain: release profile
+[target.windows.profile.release.output]
+output_name = "simple_async_tcp_echo_client"
+build_dir = "build/simple_async_tcp_echo_client/windows/release"
+obj_dir = "build/simple_async_tcp_echo_client/windows/release/intermediate"
+
+[target.windows.profile.release.compiler]
+flags = [
+    "/std:c++latest",
+    "/Wall",
+    "/O2",
+    "/MD",
+    "/DNDEBUG"
+]
+##########
+
+# Linux toolchain: General
+[target.linux.compiler]
+executable = "clang++"
+
+[target.linux.archiver]
+executable = "ar"
+
+[target.linux.linker]
 libs = [
     "firelink"
 ]
+##########
 
-lib_dirs = [
-    "../../build/firelink/debug"
+# Linux toolchain: debug profile
+[target.linux.profile.debug.output]
+output_name = "simple_async_tcp_echo_client"
+build_dir = "build/simple_async_tcp_echo_client/linux/debug"
+obj_dir = "build/simple_async_tcp_echo_client/linux/debug/intermediate"
+
+[target.linux.profile.debug.compiler]
+flags = [
+    "-std=c++23",
+    "-Wall",
+    "-Wextra",
+    "-g",
+    "-O0"
 ]
+##########
+
+# Linux toolchain: release profile
+[target.linux.profile.release.output]
+output_name = "simple_async_tcp_echo_client"
+build_dir = "build/simple_async_tcp_echo_client/linux/release"
+obj_dir = "build/simple_async_tcp_echo_client/linux/release/intermediate"
+
+[target.linux.profile.release.compiler]
+flags = [
+    "-std=c++23",
+    "-Wall",
+    "-Wextra",
+    "-O3",
+    "-DNDEBUG"
+]
+##########
