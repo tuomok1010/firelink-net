@@ -22,6 +22,10 @@ libs = [
     "firelink"
 ]
 
+lib_dirs = [
+    "../../build/firelink/windows/debug"
+]
+
 # Windows toolchain: debug profile
 [target.windows.profile.debug.output]
 output_name = "simple_async_tcp_echo_server"

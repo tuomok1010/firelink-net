@@ -1,6 +1,5 @@
 # ForgeScript
-*.info
-*.log
+*compile_commands.json
 
 *.clang-format
 
