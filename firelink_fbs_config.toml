@@ -28,6 +28,11 @@ libs = [
 flags = [
     "/DLL"
 ]
+
+[target.windows.source]
+exclude_dirs = [
+    "src/platform/linux"
+]
 ##########
 
 # Windows toolchain: debug profile
@@ -84,6 +89,11 @@ libs = []
 
 flags = [
     "-shared"
+]
+
+[target.linux.source]
+exclude_dirs = [
+    "src/platform/windows"
 ]
 ##########
 

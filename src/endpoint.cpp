@@ -1,13 +1,16 @@
 #include "firelink/endpoint.hpp"
-#include <in6addr.h>
-#include <ws2ipdef.h>
 
 #ifdef _WIN32
+#include <in6addr.h>
+#include <ws2ipdef.h>
 #include <WinSock2.h>
 #include <WS2tcpip.h>
 #elif defined(__linux__)
 #include <arpa/inet.h>
 #endif
+
+#include <cstring>
+#include <algorithm>
 
 std::string firelink::inet_ntop(const IPv4Address& addr)
 {

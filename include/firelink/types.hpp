@@ -4,7 +4,7 @@
 #ifdef _WIN32
 #include <WinSock2.h>
 #elif defined(__linux__)
-#include <sys/socket.h>
+#include <netinet/in.h>
 #endif
 
 namespace firelink

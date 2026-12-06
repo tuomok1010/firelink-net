@@ -6,6 +6,7 @@
 #include "firelink/error_codes.hpp"
 #include "types.hpp"
 
+#include <cstdint>
 #include <array>
 #include <string>
 
