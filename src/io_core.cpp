@@ -15,7 +15,7 @@ firelink::IOCore::create(const IOCoreConfig& config)
 #if defined(_WIN32)
   auto core = std::make_unique<platform::WinIOCore>(config);
 #elif defined(__linux__)
-  auto core = std::make_unique<platform::LinuxIOCore>(config);
+  auto core = std::make_unique<platform::LinIOCore>(config);
 #else
   return std::unexpected(ErrorCode::PlatformNotSupported);
 #endif

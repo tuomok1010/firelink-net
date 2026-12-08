@@ -96,56 +96,49 @@ firelink::ErrorCode firelink::platform::LinSocket::disconnect(int timeout_ms)
 
 firelink::ErrorCode
 firelink::platform::LinSocket::start_accept(std::shared_ptr<firelink::Socket> accept_socket,
-                                            std::shared_ptr<void> user_op_data = nullptr,
-                                            AcceptHandler handler = AcceptHandler{})
+                                            std::shared_ptr<void> user_op_data,
+                                            AcceptHandler handler)
 {
   return ErrorCode::SystemError;
 }
 
-firelink::ErrorCode
-firelink::platform::LinSocket::start_connect(const Endpoint& dst,
-                                             std::shared_ptr<void> user_op_data = nullptr,
-                                             ConnectHandler handler = ConnectHandler{})
+firelink::ErrorCode firelink::platform::LinSocket::start_connect(const Endpoint& dst,
+                                                                 std::shared_ptr<void> user_op_data,
+                                                                 ConnectHandler handler)
 {
   return ErrorCode::SystemError;
 }
 
-firelink::ErrorCode
-firelink::platform::LinSocket::start_recv(std::span<std::byte> buffer,
-                                          std::shared_ptr<void> user_op_data = nullptr,
-                                          ReadHandler handler = ReadHandler{})
+firelink::ErrorCode firelink::platform::LinSocket::start_recv(std::span<std::byte> buffer,
+                                                              std::shared_ptr<void> user_op_data,
+                                                              ReadHandler handler)
 {
   return ErrorCode::SystemError;
 }
 
-firelink::ErrorCode
-firelink::platform::LinSocket::start_recv_from(std::span<std::byte> buffer,
-                                               std::shared_ptr<void> user_op_data = nullptr,
-                                               ReadHandler handler = ReadHandler{})
+firelink::ErrorCode firelink::platform::LinSocket::start_recv_from(
+  std::span<std::byte> buffer, std::shared_ptr<void> user_op_data, ReadHandler handler)
 {
   return ErrorCode::SystemError;
 }
 
-firelink::ErrorCode
-firelink::platform::LinSocket::start_send(std::span<std::byte> data,
-                                          std::shared_ptr<void> user_op_data = nullptr,
-                                          WriteHandler handler = WriteHandler{})
+firelink::ErrorCode firelink::platform::LinSocket::start_send(std::span<std::byte> data,
+                                                              std::shared_ptr<void> user_op_data,
+                                                              WriteHandler handler)
 {
   return ErrorCode::SystemError;
 }
 
-firelink::ErrorCode
-firelink::platform::LinSocket::start_send_to(std::span<std::byte> data, const Endpoint& dst,
-                                             std::shared_ptr<void> user_op_data = nullptr,
-                                             WriteHandler handler = WriteHandler{})
+firelink::ErrorCode firelink::platform::LinSocket::start_send_to(std::span<std::byte> data,
+                                                                 const Endpoint& dst,
+                                                                 std::shared_ptr<void> user_op_data,
+                                                                 WriteHandler handler)
 {
   return ErrorCode::SystemError;
 }
 
-firelink::ErrorCode
-firelink::platform::LinSocket::start_disconnect(bool reuse_socket,
-                                                std::shared_ptr<void> user_op_data = nullptr,
-                                                DisconnectHandler handler = DisconnectHandler{})
+firelink::ErrorCode firelink::platform::LinSocket::start_disconnect(
+  bool reuse_socket, std::shared_ptr<void> user_op_data, DisconnectHandler handler)
 {
   return ErrorCode::SystemError;
 }
