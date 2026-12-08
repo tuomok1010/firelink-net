@@ -1,5 +1,8 @@
 #include "firelink/platform/windows/win_io_core.hpp"
+#include "firelink/error_codes.hpp"
 #include "firelink/platform/windows/win_socket.hpp"
+#include <WinSock2.h>
+#include <errhandlingapi.h>
 #include <iostream>
 
 firelink::platform::WinIOCore::WinIOCore(const IOCoreConfig& config) :
@@ -25,7 +28,7 @@ firelink::ErrorCode firelink::platform::WinIOCore::initialize()
   int res = WSAStartup(winsock_version_requested, &wsa_data);
   if (res != 0)
   {
-    return static_cast<ErrorCode>(res);
+    return map_error_code(res);
   }
   else if (wsa_data.wVersion != winsock_version_requested)
   {
@@ -75,7 +78,7 @@ firelink::ErrorCode firelink::platform::WinIOCore::release()
     return result;
 
   if (WSACleanup() == SOCKET_ERROR)
-    return static_cast<ErrorCode>(WSAGetLastError());
+    return map_error_code(WSAGetLastError());
  
   return ErrorCode::Success;
 }
@@ -182,17 +185,17 @@ firelink::ErrorCode firelink::platform::WinIOCore::initialize_threadpool(DWORD t
       }
       else
       {
-        return static_cast<ErrorCode>(static_cast<int>(GetLastError()));
+        return map_error_code((int)GetLastError());
       }
     }
     else
     {
-      return static_cast<ErrorCode>(static_cast<int>(GetLastError()));
+      return map_error_code((int)GetLastError());
     }
   }
   else
   {
-    return static_cast<ErrorCode>(static_cast<int>(GetLastError()));
+    return map_error_code((int)GetLastError());
   }
 
   return ErrorCode::Success;
@@ -240,7 +243,7 @@ firelink::ErrorCode firelink::platform::WinIOCore::release_threadpool(DWORD clos
         // error occurred
         else if (res == WAIT_FAILED)
         {
-          return_val = static_cast<ErrorCode>(static_cast<int>(GetLastError()));
+          return map_error_code((int)GetLastError());
         }
         // this should not happen
         else
@@ -250,7 +253,7 @@ firelink::ErrorCode firelink::platform::WinIOCore::release_threadpool(DWORD clos
       }
       else
       {
-        return_val = static_cast<ErrorCode>(static_cast<int>(GetLastError()));
+        return_val = map_error_code((int)GetLastError());
       }
 
       CloseThreadpoolCleanupGroup(cleanup_group);
@@ -291,7 +294,7 @@ firelink::ErrorCode firelink::platform::WinIOCore::get_extended_socket_functions
   SOCKET dummy_socket = WSASocketW(AF_INET, SOCK_STREAM, 0, nullptr, 0, WSA_FLAG_OVERLAPPED);
   if (dummy_socket == INVALID_SOCKET)
   {
-    return static_cast<ErrorCode>(WSAGetLastError());
+    return map_error_code(WSAGetLastError());
   }
 
   GUID guid;
@@ -306,7 +309,7 @@ firelink::ErrorCode firelink::platform::WinIOCore::get_extended_socket_functions
                  &WinSocket::lpfn_accept_ex_, sizeof(WinSocket::lpfn_accept_ex_),
                  &dw_bytes_returned, nullptr, nullptr) != 0)
     {
-      ErrorCode result = static_cast<ErrorCode>(WSAGetLastError());
+      ErrorCode result = map_error_code(WSAGetLastError());
       closesocket(dummy_socket);
       return result;
     }
@@ -321,7 +324,7 @@ firelink::ErrorCode firelink::platform::WinIOCore::get_extended_socket_functions
                  &WinSocket::lpfn_get_accept_ex_sockaddrs_, sizeof(WinSocket::lpfn_get_accept_ex_sockaddrs_),
                  &dw_bytes_returned, nullptr, nullptr) != 0)
     {
-      ErrorCode result = static_cast<ErrorCode>(WSAGetLastError());
+      ErrorCode result = map_error_code(WSAGetLastError());
       closesocket(dummy_socket);
       return result;
     }
@@ -336,7 +339,7 @@ firelink::ErrorCode firelink::platform::WinIOCore::get_extended_socket_functions
                  &WinSocket::lpfn_connect_ex_, sizeof(WinSocket::lpfn_connect_ex_),
                  &dw_bytes_returned, nullptr, nullptr) != 0)
     {
-      ErrorCode result = static_cast<ErrorCode>(WSAGetLastError());
+      ErrorCode result = map_error_code(WSAGetLastError());
       closesocket(dummy_socket);
       return result;
     }
@@ -351,7 +354,7 @@ firelink::ErrorCode firelink::platform::WinIOCore::get_extended_socket_functions
                  &WinSocket::lpfn_disconnect_ex_, sizeof(WinSocket::lpfn_disconnect_ex_),
                  &dw_bytes_returned, nullptr, nullptr) != 0)
     {
-      ErrorCode result = static_cast<ErrorCode>(WSAGetLastError());
+      ErrorCode result = map_error_code(WSAGetLastError());
       closesocket(dummy_socket);
       return result;
     }
@@ -359,7 +362,7 @@ firelink::ErrorCode firelink::platform::WinIOCore::get_extended_socket_functions
 
   if (closesocket(dummy_socket) != 0)
   {
-    return static_cast<ErrorCode>(WSAGetLastError());
+    return map_error_code(WSAGetLastError());
   }
 
   return ErrorCode::Success;

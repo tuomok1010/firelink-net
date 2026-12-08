@@ -1,4 +1,5 @@
 #include "firelink/platform/windows/win_socket.hpp"
+#include "firelink/error_codes.hpp"
 #include "firelink/platform/windows/win_io_core.hpp"
 #include <WinSock2.h>
 #include <guiddef.h>
@@ -9,6 +10,7 @@
 #include <iostream>
 #include <array>
 #include <system_error>
+#include <winerror.h>
 #include <winnt.h>
 #include <ws2ipdef.h>
 
@@ -47,7 +49,7 @@ firelink::ErrorCode firelink::platform::WinSocket::socket(AddressFamily addr_fam
                        static_cast<int>(protocol), nullptr, 0, WSA_FLAG_OVERLAPPED);
 
   if (socket_ == INVALID_SOCKET)
-    return static_cast<ErrorCode>(WSAGetLastError());
+    return map_error_code(WSAGetLastError());;
 
   if (std::shared_ptr<IOCore> c = io_core_.lock())
   {
@@ -59,7 +61,7 @@ firelink::ErrorCode firelink::platform::WinSocket::socket(AddressFamily addr_fam
       closesocket(socket_);
       socket_ = INVALID_SOCKET;
 
-      return static_cast<ErrorCode>(err);
+      return map_error_code(err);
     }
   }
   else
@@ -89,7 +91,7 @@ firelink::ErrorCode firelink::platform::WinSocket::bind(const Endpoint& endpoint
 
   PSOCKADDR addr_ptr = reinterpret_cast<PSOCKADDR>(&local_win_addr);
   if (::bind(socket_, addr_ptr, sizeof(SOCKADDR_STORAGE)) != 0)
-    return static_cast<ErrorCode>(WSAGetLastError());
+    return map_error_code(WSAGetLastError());
 
   is_bound_ = true;
 
@@ -102,7 +104,7 @@ firelink::ErrorCode firelink::platform::WinSocket::bind(const Endpoint& endpoint
 firelink::ErrorCode firelink::platform::WinSocket::listen(int backlog)
 {
   if (::listen(socket_, backlog) != 0)
-    return static_cast<ErrorCode>(WSAGetLastError());
+    return map_error_code(WSAGetLastError());
 
   return ErrorCode::Success;
 }
@@ -113,7 +115,7 @@ firelink::ErrorCode firelink::platform::WinSocket::listen(int backlog)
 firelink::ErrorCode firelink::platform::WinSocket::shutdown(ShutdownHow how)
 {
   if (::shutdown(socket_, static_cast<int>(how)) != 0)
-    return static_cast<ErrorCode>(WSAGetLastError());
+    return map_error_code(WSAGetLastError());
 
   return firelink::ErrorCode::Success;
 }
@@ -135,7 +137,7 @@ firelink::ErrorCode firelink::platform::WinSocket::close()
   if (socket_ != INVALID_SOCKET)
   {
     if (closesocket(socket_) == SOCKET_ERROR)
-      err = static_cast<ErrorCode>(WSAGetLastError());
+      err = map_error_code(WSAGetLastError());
   }
 
   socket_ = INVALID_SOCKET;
@@ -164,13 +166,13 @@ firelink::platform::WinSocket::accept(std::shared_ptr<firelink::Socket> accept_s
   SOCKET s = ::accept(socket_, reinterpret_cast<PSOCKADDR>(&peer_win_addr), &addr_len);
 
   if (s == INVALID_SOCKET)
-    return static_cast<ErrorCode>(WSAGetLastError());
+    return map_error_code(WSAGetLastError());
 
   WSAPROTOCOL_INFOW info{};
   int opt_len = sizeof(info);
   if (getsockopt(s, SOL_SOCKET, SO_PROTOCOL_INFO, reinterpret_cast<char*>(&info), &opt_len) != 0)
   {
-    err = static_cast<ErrorCode>(WSAGetLastError());
+    err = map_error_code(WSAGetLastError());
     closesocket(s);
     return err;
   }
@@ -188,7 +190,7 @@ firelink::platform::WinSocket::accept(std::shared_ptr<firelink::Socket> accept_s
       win_core->associate_handle(accept_win_socket->socket_, io_routine_);
     if (accept_win_socket->socket_io_handle_ == nullptr)
     {
-      err = static_cast<ErrorCode>(static_cast<int>(GetLastError()));
+      err = map_error_code((int)GetLastError());
       accept_win_socket->close();
       return err;
     }
@@ -215,7 +217,7 @@ firelink::ErrorCode firelink::platform::WinSocket::connect(const Endpoint& dst)
 
   if (::connect(socket_, reinterpret_cast<PSOCKADDR>(&peer_win_addr), sizeof(peer_win_addr)) != 0)
   {
-    err = static_cast<ErrorCode>(WSAGetLastError());
+    err = map_error_code(WSAGetLastError());
     return err;
   }
 
@@ -301,7 +303,7 @@ std::int32_t firelink::platform::WinSocket::send_to(std::span<std::byte> data, c
 firelink::ErrorCode firelink::platform::WinSocket::disconnect(int timeout_ms)
 {
   if (::shutdown(socket_, SD_SEND) != 0)
-    return static_cast<ErrorCode>(WSAGetLastError());
+    return map_error_code(WSAGetLastError());
 
   // scrap any incoming left over data in this buffer
   char scrap_buffer[512];
@@ -341,7 +343,7 @@ firelink::ErrorCode firelink::platform::WinSocket::disconnect(int timeout_ms)
       int n_bytes_received = ::recv(socket_, scrap_buffer, scrap_buf_len, 0);
       if (n_bytes_received == SOCKET_ERROR)
       {
-        return static_cast<ErrorCode>(WSAGetLastError());
+        return map_error_code(WSAGetLastError());
       }
       // peer has sent everything, shutdown is completed
       else if (n_bytes_received == 0)
@@ -352,7 +354,7 @@ firelink::ErrorCode firelink::platform::WinSocket::disconnect(int timeout_ms)
     // error
     else if (res == SOCKET_ERROR)
     {
-      return static_cast<ErrorCode>(WSAGetLastError());
+      return map_error_code(WSAGetLastError());
     }
   }
 
@@ -396,7 +398,7 @@ firelink::platform::WinSocket::start_accept(std::shared_ptr<firelink::Socket> ac
     {
       delete io_data;
       CancelThreadpoolIo(socket_io_handle_);
-      return static_cast<ErrorCode>(error);
+      return map_error_code(error);
     }
   }
   // Completed synchronously, no need to do anything
@@ -456,7 +458,7 @@ firelink::ErrorCode firelink::platform::WinSocket::start_connect(const Endpoint&
     {
       delete io_data;
       CancelThreadpoolIo(socket_io_handle_);
-      return static_cast<ErrorCode>(error);
+      return map_error_code(error);
     }
   }
   // Completed synchronously.
@@ -496,7 +498,7 @@ firelink::ErrorCode firelink::platform::WinSocket::start_recv(std::span<std::byt
     {
       delete io_data;
       CancelThreadpoolIo(socket_io_handle_);
-      return static_cast<ErrorCode>(result);
+      return map_error_code(result);
     }
   }
   /*
@@ -540,7 +542,7 @@ firelink::ErrorCode firelink::platform::WinSocket::start_recv_from(
     {
       delete io_data;
       CancelThreadpoolIo(socket_io_handle_);
-      return static_cast<ErrorCode>(error);
+      return map_error_code(error);
     }
   }
   /*
@@ -582,7 +584,7 @@ firelink::ErrorCode firelink::platform::WinSocket::start_send(std::span<std::byt
     {
       delete io_data;
       CancelThreadpoolIo(socket_io_handle_);
-      return static_cast<ErrorCode>(error);
+      return map_error_code(error);
     }
   }
   /*
@@ -632,7 +634,7 @@ firelink::ErrorCode firelink::platform::WinSocket::start_send_to(std::span<std::
     {
       delete io_data;
       CancelThreadpoolIo(socket_io_handle_);
-      return static_cast<ErrorCode>(result);
+      return map_error_code(result);
     }
   }
   /*
@@ -669,7 +671,7 @@ firelink::ErrorCode firelink::platform::WinSocket::start_disconnect(
     {
       delete io_data;
       CancelThreadpoolIo(socket_io_handle_);
-      return static_cast<ErrorCode>(error);
+      return map_error_code(error);
     }
   }
   /*
@@ -702,7 +704,7 @@ firelink::platform::WinSocket::set_socket_option(SocketOptionLevel level, Socket
   int opt_len = static_cast<int>(value.size());
 
   if (setsockopt(socket_, winsock_level, winsock_option, opt_val, opt_len) != 0)
-    return static_cast<ErrorCode>(WSAGetLastError());
+    return map_error_code(WSAGetLastError());
 
   return ErrorCode::Success;
 }
@@ -719,13 +721,13 @@ firelink::ErrorCode firelink::platform::WinSocket::get_socket_option(SocketOptio
   int winsock_option = static_cast<int>(option);
 
   if (winsock_level == -1 || winsock_option == -1)
-    return static_cast<ErrorCode>(WSAEINVAL);
+    return map_error_code(WSAEINVAL);
 
   char* opt_val = reinterpret_cast<char*>(value.data());
   int opt_len = static_cast<int>(value.size());
 
   if (getsockopt(socket_, winsock_level, winsock_option, opt_val, &opt_len) != 0)
-    return static_cast<ErrorCode>(WSAGetLastError());
+    return map_error_code(WSAGetLastError());
 
   value_size_out = static_cast<std::size_t>(opt_len);
 
@@ -738,7 +740,7 @@ firelink::ErrorCode firelink::platform::WinSocket::get_sock_name(firelink::Endpo
   int name_len = sizeof(addr);
   int result = ::getsockname(socket_, reinterpret_cast<PSOCKADDR>(&addr), &name_len);
   if (result == SOCKET_ERROR)
-    return static_cast<ErrorCode>(WSAGetLastError());
+    return map_error_code(WSAGetLastError());
 
   return sockaddr_to_endpoint(addr, ep);
 }
@@ -749,7 +751,7 @@ firelink::ErrorCode firelink::platform::WinSocket::get_peer_name(firelink::Endpo
   int name_len = sizeof(addr);
   int result = ::getpeername(socket_, reinterpret_cast<PSOCKADDR>(&addr), &name_len);
   if (result == SOCKET_ERROR)
-    return static_cast<ErrorCode>(WSAGetLastError());
+    return map_error_code(WSAGetLastError());
 
   return sockaddr_to_endpoint(addr, ep);
 }
@@ -791,7 +793,7 @@ firelink::ErrorCode firelink::platform::WinSocket::update_accept_socket_context(
                  reinterpret_cast<char*>(&listen_socket->socket_),
                  sizeof(listen_socket->socket_)) == SOCKET_ERROR)
   {
-    return static_cast<ErrorCode>(WSAGetLastError());
+    return map_error_code(WSAGetLastError());
   }
 
   return ErrorCode::Success;
@@ -808,7 +810,7 @@ firelink::ErrorCode firelink::platform::WinSocket::update_connect_socket_context
   if (setsockopt(connect_socket->socket_, SOL_SOCKET, SO_UPDATE_CONNECT_CONTEXT, nullptr, 0) ==
       SOCKET_ERROR)
   {
-    return static_cast<ErrorCode>(WSAGetLastError());
+    return map_error_code(WSAGetLastError());
   }
 
   return ErrorCode::Success;
