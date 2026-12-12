@@ -4,10 +4,16 @@
 firelink::platform::LinSocket::LinSocket(std::shared_ptr<firelink::IOCore> io_core)
     : firelink::Socket(io_core)
 {
+  socket_ = -1;
+  addr_family_ = AddressFamily::NotSupported;
+  sock_type_ = SocketType::NotSupported;
+  protocol_ = Protocol::NotSupported;
+  is_bound_ = false;
 }
 
 firelink::platform::LinSocket::~LinSocket()
 {
+  // Close any IO related to this socket
 }
 
 firelink::ErrorCode firelink::platform::LinSocket::socket(AddressFamily addr_family,
