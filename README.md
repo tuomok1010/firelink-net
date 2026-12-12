@@ -1,20 +1,30 @@
-# Firelink
+# Firelink (Archived)
 
-Firelink is a modern C++ networking library focused on asynchronous TCP and UDP networking. Under heavy development.
+This repository has been archived.
 
-- Current Features:
-- Asynchronous I/O
-- TCP sockets
-- UDP sockets
-- Platform abstraction layer
-- Windows implementation
-- Example applications
-- Built using Forgescript (https://github.com/tuomok1010/forgescript)
+## Why
 
-Firelink was created as a personal project to explore:
-- Modern C++ design
-- Cross-platform networking
-- Asynchronous socket I/O (Windows Threadpool API, Linux io_uring)
-- Build system development
+The original Firelink was a C++ library focused on asynchronous sockets, built around a higher-level `Socket` abstraction and a threadpool-oriented `IOCore`.
 
-The project is currently focused on the linux platform implementation with a goal of getting the example programs work on a linux (Ubuntu) machine. 
+While working on Linux `io_uring` support it became clear that the existing architecture was too tightly coupled to the Windows threadpool model. Adapting it cleanly to both IOCP and `io_uring` would have required rewriting most of the core anyway.
+
+Rather than force a major redesign into the existing codebase, the project is being restarted from scratch.
+
+## What’s next
+
+A new Firelink is being built with a different foundation:
+
+- Low-level I/O engine written in C
+- Modern C++ user-facing interface
+- Windows backend: I/O Completion Ports (IOCP)
+- Linux backend: `io_uring`
+- Explicit submit / poll / cancel model
+
+The goal is a high-performance, reliable asynchronous I/O engine that can scale to very large numbers of connections and be straightforward to integrate into other projects.
+
+The new repository will reuse the Firelink name.
+
+## Status
+
+This repository is read-only and will not receive further updates.  
+It is kept for reference only.
